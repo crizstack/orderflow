@@ -25,4 +25,10 @@ java -ea Test
 
 ## Próxima etapa
 
-Adicionar API REST, persistência transacional, expiração de reservas e mensageria.
+Adicionar API REST, persistência transacional, mensageria e histórico de eventos.
+
+## Prazo das reservas
+
+Execute `java OrderFlow.java demo` para acompanhar um pedido enviado e outro cancelado. No motor, uma reserva dura 15 minutos. A fila de prioridade verifica os prazos antes de cada operação ou consulta. No instante de vencimento, uma reserva pendente devolve o estoque uma única vez. Uma consulta sem operações anteriores também processa os vencimentos.
+
+Repetir o identificador não prorroga a reserva. Após expirar, é necessário criar outro pedido. Pagamentos tardios são rejeitados. Os testes usam relógio controlado para conferir os segundos 899 e 900 sem esperar 15 minutos.
